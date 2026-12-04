@@ -12,6 +12,14 @@
  */
 export function echo(word, n) {
   // TODO
+  let i = 0;
+  let result = "";
+
+  while (i < n) {
+    result += word;
+    i++;
+  }
+  return result;
 }
 
 /**
@@ -28,6 +36,14 @@ export function echo(word, n) {
  */
 export function echoWithSpace(word, n) {
   // TODO
+  let i = 0;
+  let result = "";
+
+  while (i < n) {
+    result += word + " ";
+    i++;
+  }
+  return result.trim();
 }
 
 /**
@@ -43,6 +59,11 @@ export function echoWithSpace(word, n) {
  */
 export function sumTo(n) {
   // TODO
+  let sum = 0;
+  for (let i = 0; i <= n; i++) {
+    sum += i;
+  }
+  return sum;
 }
 
 /**
@@ -59,6 +80,11 @@ export function sumTo(n) {
  */
 export function sumFromTo(a, z) {
   // TODO
+  let finalSum = 0;
+  for (let i = a; i <= z; i++) {
+    finalSum += i;
+  }
+  return finalSum;
 }
 
 /**
@@ -74,6 +100,9 @@ export function sumFromTo(a, z) {
  */
 export function countdown(n) {
   // TODO
+  for (let i = n; i >= 1; i--) {
+    console.log(i);
+  }
 }
 
 /**
@@ -89,6 +118,11 @@ export function countdown(n) {
  */
 export function sumOddsToN(n) {
   // TODO
+  let sum = 0;
+  for (let i = 1; i <= n; i = i + 2) {
+    sum += i;
+  }
+  return sum;
 }
 
 /**
@@ -109,6 +143,13 @@ export function sumOddsToN(n) {
  */
 export function getGrowthTime(start, target) {
   // TODO
+  if (start <= 0) return undefined;
+  let i = 0;
+  while (start < target) {
+    start *= 2;
+    i += 1;
+  }
+  return i * 20;
 }
 
 /**
@@ -129,6 +170,13 @@ export function getGrowthTime(start, target) {
  */
 export function getCompoundTime(start, rate, target) {
   // TODO
+  if (start <= 0 || rate <= 0) return undefined;
+  let i = 0;
+  while (start < target) {
+    start += start * rate;
+    i += 1;
+  }
+  return i;
 }
 
 /**
@@ -155,6 +203,28 @@ export function getCompoundTime(start, rate, target) {
  */
 export function moveWater(colander, bucket) {
   // TODO
+  if (colander <= 0) {
+    return undefined;
+  } else if (bucket <= 0) {
+    return 0;
+  } else if (colander >= bucket) {
+    return 1;
+  } else if (colander === 1) {
+    return bucket;
+  }
+
+  let currentWater = 0;
+  let trips = 0;
+
+  while (currentWater < bucket) {
+    currentWater += colander;
+    trips++;
+
+    if (colander > 1) {
+      colander--;
+    }
+  }
+  return trips;
 }
 
 /**
@@ -175,4 +245,13 @@ export function moveWater(colander, bucket) {
  */
 export function fizzbuzz(n) {
   // TODO
+  for (let i = 1; i <= n; i++) {
+    if (i % 3 === 0 && i % 5 === 0) {
+      console.log("fizzbuzz");
+    } else if (i % 3 === 0) {
+      console.log("fizz");
+    } else if (i % 5 === 0) {
+      console.log("buzz");
+    } else console.log(i);
+  }
 }
